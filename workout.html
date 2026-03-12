@@ -29,6 +29,7 @@
         .header h1 { font-size: 22px; font-weight: 700; }
         .header .date { font-size: 13px; opacity: 0.65; margin-top: 3px; }
         .header .workout-type { font-size: 15px; color: #4fc3f7; margin-top: 5px; font-weight: 600; }
+        .header .rotation-label { font-size: 11px; color: #aaa; margin-top: 2px; }
 
         .bottom-nav {
             position: fixed;
@@ -119,6 +120,7 @@
         .badge-cardio   { background: #e8f5e9; color: #2e7d32; }
         .badge-class    { background: #f3e5f5; color: #6a1b9a; }
         .badge-stretch  { background: #e0f2f1; color: #00695c; }
+        .badge-custom   { background: #fff3e0; color: #e65100; }
 
         .chevron { font-size: 20px; color: #ccc; margin-left: 8px; transition: transform 0.2s; display: inline-block; }
         .chevron.open { transform: rotate(90deg); }
@@ -163,7 +165,7 @@
         }
         .set-check.done { background: #4caf50; border-color: #4caf50; color: white; }
 
-        /* Simple log (class, cardio, warmup) */
+        /* Simple log */
         .simple-log { padding: 12px 16px 16px; border-top: 1px solid #f3f3f3; }
         .simple-log textarea {
             width: 100%;
@@ -192,6 +194,22 @@
         }
         .complete-btn.done { background: #4caf50; }
 
+        /* Add exercise button */
+        .add-ex-btn {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #1a1a2e;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .add-ex-btn:active { background: #f0f2f5; }
+
         /* Save button */
         .save-btn {
             width: 100%;
@@ -207,6 +225,108 @@
             letter-spacing: 0.3px;
             -webkit-tap-highlight-color: transparent;
         }
+
+        /* Effort summary card */
+        .effort-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+            border-left: 4px solid #ff6f00;
+        }
+        .effort-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .effort-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .effort-stat { text-align: center; }
+        .effort-value { font-size: 26px; font-weight: 700; color: #1a1a2e; }
+        .effort-label { font-size: 11px; color: #999; margin-top: 2px; }
+        .effort-score-big {
+            text-align: center;
+            padding: 10px 0 6px;
+            border-top: 1px solid #f3f3f3;
+            margin-top: 10px;
+        }
+        .effort-score-num { font-size: 36px; font-weight: 700; color: #ff6f00; }
+        .effort-score-label { font-size: 12px; color: #999; margin-top: 2px; }
+        .effort-tip { font-size: 11px; color: #bbb; text-align: center; margin-top: 6px; }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: flex-end;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-sheet {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 20px 20px 40px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-handle {
+            width: 40px; height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            margin: 0 auto 18px;
+        }
+        .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; }
+        .modal-field { margin-bottom: 14px; }
+        .modal-label { font-size: 13px; color: #666; margin-bottom: 6px; display: block; font-weight: 600; }
+        .modal-input, .modal-select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e8e8e8;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #fafafa;
+            -webkit-appearance: none;
+        }
+        .modal-input:focus, .modal-select:focus { outline: none; border-color: #1a1a2e; }
+        .modal-row { display: flex; gap: 10px; }
+        .modal-row .modal-field { flex: 1; }
+        .modal-submit {
+            width: 100%;
+            padding: 15px;
+            background: #1a1a2e;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .modal-cancel {
+            width: 100%;
+            padding: 12px;
+            background: none;
+            color: #999;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .sets-reps-row { display: none; }
+        .sets-reps-row.visible { display: flex; }
 
         /* Rest day */
         .rest-card {
@@ -230,6 +350,7 @@
         }
         .history-date { font-size: 15px; font-weight: 700; }
         .history-type { font-size: 13px; color: #4fc3f7; font-weight: 600; margin-top: 2px; }
+        .history-effort { font-size: 13px; color: #ff6f00; font-weight: 600; margin-top: 2px; }
         .history-ex {
             font-size: 13px;
             padding: 6px 0;
@@ -256,9 +377,12 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
         }
         .plan-day-name { font-size: 16px; font-weight: 700; }
         .plan-day-type { font-size: 12px; color: #4fc3f7; font-weight: 600; }
+        .plan-rotation { font-size: 11px; color: #aaa; width: 100%; margin-top: 2px; }
         .plan-ex-row {
             padding: 10px 16px;
             font-size: 14px;
@@ -306,6 +430,7 @@
     <h1>💪 Workout Tracker</h1>
     <div class="date" id="headerDate"></div>
     <div class="workout-type" id="headerType"></div>
+    <div class="rotation-label" id="headerRotation"></div>
 </div>
 
 <!-- TODAY VIEW -->
@@ -345,63 +470,155 @@
     </button>
 </div>
 
+<!-- Add Exercise Modal -->
+<div class="modal-overlay" id="addModal" onclick="closeModal(event)">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">Add Exercise</div>
+        <div class="modal-field">
+            <label class="modal-label">Exercise Name</label>
+            <input class="modal-input" id="addName" type="text" placeholder="e.g. Pull-ups">
+        </div>
+        <div class="modal-field">
+            <label class="modal-label">Type</label>
+            <select class="modal-select" id="addType" onchange="onTypeChange()">
+                <option value="strength">Strength</option>
+                <option value="core">Core</option>
+                <option value="cardio">Cardio</option>
+                <option value="stretch">Stretch</option>
+            </select>
+        </div>
+        <div class="modal-row sets-reps-row visible" id="setsRepsRow">
+            <div class="modal-field">
+                <label class="modal-label">Sets</label>
+                <input class="modal-input" id="addSets" type="number" value="3" min="1" max="10">
+            </div>
+            <div class="modal-field">
+                <label class="modal-label">Reps / Duration</label>
+                <input class="modal-input" id="addReps" type="text" placeholder="10-12">
+            </div>
+        </div>
+        <div class="modal-field" id="noWeightRow">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                <input type="checkbox" id="addNoWeight" style="width:18px;height:18px;">
+                <span class="modal-label" style="margin:0;">Bodyweight only (no weight field)</span>
+            </label>
+        </div>
+        <button class="modal-submit" onclick="submitAddExercise()">Add to Workout</button>
+        <button class="modal-cancel" onclick="document.getElementById('addModal').classList.remove('open')">Cancel</button>
+    </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-// ── WORKOUT DATA ────────────────────────────────────────────
-const WORKOUTS = {
-    0: { name: 'Sunday', type: 'Rest Day', exercises: [] },
-    1: {
-        name: 'Monday', type: 'Kettlebell Class',
+// ── WORKOUT DATA ────────────────────────────────────────────────────────────
+const BASE_WORKOUTS = {
+    0: { name: 'Sunday',    type: 'Rest Day',           exercises: [] },
+    1: { name: 'Monday',    type: 'Kettlebell Class',
+         exercises: [{ id: 'kb_mon', name: 'Kettlebell Class', type: 'class' }] },
+    3: { name: 'Wednesday', type: 'Kettlebell Class',
+         exercises: [{ id: 'kb_wed', name: 'Kettlebell Class', type: 'class' }] },
+    5: { name: 'Friday',    type: 'Kettlebell Class',
+         exercises: [{ id: 'kb_fri', name: 'Kettlebell Class', type: 'class' }] },
+    6: { name: 'Saturday',  type: 'Cardio + Recovery',
+         exercises: [
+             { id: 'cardio_sat',  name: 'Bike Ride or YMCA Cardio', type: 'cardio',  target: '45-60 min' },
+             { id: 'stretch_sat', name: 'Full Body Stretching',      type: 'stretch', target: '10-15 min' },
+         ]},
+};
+
+// Tuesday rotations — 3 lower-body weeks
+const TUE_ROTATIONS = [
+    {
+        label: 'Week A — Volume',
+        type: 'Lower Body Strength (YMCA)',
         exercises: [
-            { id: 'kb_mon', name: 'Kettlebell Class', type: 'class' }
+            { id: 'wu_tue_a',   name: 'Warm-up — Treadmill or Bike',  type: 'warmup',   target: '10 min' },
+            { id: 'legpress_a', name: 'Leg Press',                     type: 'strength', sets: 4, reps: '10-12' },
+            { id: 'rdl_a',      name: 'Romanian Deadlift',             type: 'strength', sets: 3, reps: '10' },
+            { id: 'legcurl_a',  name: 'Leg Curl (Machine)',            type: 'strength', sets: 3, reps: '12' },
+            { id: 'legext_a',   name: 'Leg Extension',                 type: 'strength', sets: 3, reps: '12' },
+            { id: 'calf_a',     name: 'Calf Raises',                   type: 'strength', sets: 3, reps: '15' },
+            { id: 'plank_a',    name: 'Plank',                         type: 'core',     sets: 3, reps: '30-45 sec', noWeight: true },
+            { id: 'deadbug_a',  name: 'Dead Bug',                      type: 'core',     sets: 3, reps: '10 each side', noWeight: true },
         ]
     },
-    2: {
-        name: 'Tuesday', type: 'Lower Body Strength (YMCA)',
+    {
+        label: 'Week B — Unilateral Focus',
+        type: 'Lower Body Strength (YMCA)',
         exercises: [
-            { id: 'wu_tue',    name: 'Warm-up — Treadmill or Bike',  type: 'warmup',   target: '10 min' },
-            { id: 'legpress',  name: 'Leg Press',                     type: 'strength', sets: 4, reps: '10-12' },
-            { id: 'rdl',       name: 'Romanian Deadlift',             type: 'strength', sets: 3, reps: '10' },
-            { id: 'legcurl',   name: 'Leg Curl (Machine)',            type: 'strength', sets: 3, reps: '12' },
-            { id: 'legext',    name: 'Leg Extension',                 type: 'strength', sets: 3, reps: '12' },
-            { id: 'calf',      name: 'Calf Raises',                   type: 'strength', sets: 3, reps: '15' },
-            { id: 'plank',     name: 'Plank',                         type: 'core',     sets: 3, reps: '30-45 sec', noWeight: true },
-            { id: 'deadbug',   name: 'Dead Bug',                      type: 'core',     sets: 3, reps: '10 each side', noWeight: true },
+            { id: 'wu_tue_b',    name: 'Warm-up — Bike or Elliptical', type: 'warmup',   target: '10 min' },
+            { id: 'goblet_b',    name: 'Goblet Squat',                  type: 'strength', sets: 4, reps: '12' },
+            { id: 'lunge_b',     name: 'Walking Lunges (DB)',           type: 'strength', sets: 3, reps: '10 each leg' },
+            { id: 'hipthrust_b', name: 'Hip Thrust (Barbell or DB)',    type: 'strength', sets: 3, reps: '12' },
+            { id: 'hamcurl_b',   name: 'Hamstring Curl (Machine)',      type: 'strength', sets: 3, reps: '12' },
+            { id: 'stepup_b',    name: 'Step-ups with Dumbbells',       type: 'strength', sets: 3, reps: '10 each leg' },
+            { id: 'sideplank_b', name: 'Side Plank',                    type: 'core',     sets: 3, reps: '30 sec each', noWeight: true },
+            { id: 'birddog_b',   name: 'Bird Dog',                      type: 'core',     sets: 3, reps: '10 each side', noWeight: true },
         ]
     },
-    3: {
-        name: 'Wednesday', type: 'Kettlebell Class',
+    {
+        label: 'Week C — Power',
+        type: 'Lower Body Strength (YMCA)',
         exercises: [
-            { id: 'kb_wed', name: 'Kettlebell Class', type: 'class' }
-        ]
-    },
-    4: {
-        name: 'Thursday', type: 'Upper Body Strength (YMCA)',
-        exercises: [
-            { id: 'wu_thu',    name: 'Warm-up — Row Machine or Bike', type: 'warmup',   target: '10 min' },
-            { id: 'chestprs',  name: 'Chest Press (Machine or DB)',   type: 'strength', sets: 4, reps: '10' },
-            { id: 'cablerow',  name: 'Seated Cable Row',              type: 'strength', sets: 4, reps: '10' },
-            { id: 'dbshldr',   name: 'Dumbbell Shoulder Press',       type: 'strength', sets: 3, reps: '12' },
-            { id: 'latpull',   name: 'Lat Pulldown',                  type: 'strength', sets: 3, reps: '12' },
-            { id: 'bicep',     name: 'Bicep Curl (DB)',               type: 'strength', sets: 3, reps: '12' },
-            { id: 'tricep',    name: 'Tricep Pushdown (Cable)',        type: 'strength', sets: 3, reps: '12' },
-        ]
-    },
-    5: {
-        name: 'Friday', type: 'Kettlebell Class',
-        exercises: [
-            { id: 'kb_fri', name: 'Kettlebell Class', type: 'class' }
-        ]
-    },
-    6: {
-        name: 'Saturday', type: 'Cardio + Recovery',
-        exercises: [
-            { id: 'cardio_sat',  name: 'Bike Ride or YMCA Cardio', type: 'cardio',  target: '45-60 min' },
-            { id: 'stretch_sat', name: 'Full Body Stretching',      type: 'stretch', target: '10-15 min' },
+            { id: 'wu_tue_c',   name: 'Warm-up — Rowing Machine',      type: 'warmup',   target: '10 min' },
+            { id: 'bss_c',      name: 'Bulgarian Split Squat',          type: 'strength', sets: 3, reps: '8 each leg' },
+            { id: 'sumodl_c',   name: 'Sumo Deadlift',                  type: 'strength', sets: 4, reps: '6-8' },
+            { id: 'legpress_c', name: 'Leg Press (lighter / faster)',   type: 'strength', sets: 3, reps: '15' },
+            { id: 'nordic_c',   name: 'Nordic Curl or Ham Slide',       type: 'strength', sets: 3, reps: '6-8', noWeight: true },
+            { id: 'calf_c',     name: 'Single-Leg Calf Raises',         type: 'strength', sets: 3, reps: '12 each', noWeight: true },
+            { id: 'abwheel_c',  name: 'Ab Wheel Rollout',               type: 'core',     sets: 3, reps: '8-10', noWeight: true },
+            { id: 'hollow_c',   name: 'Hollow Hold',                    type: 'core',     sets: 3, reps: '20-30 sec', noWeight: true },
         ]
     }
-};
+];
+
+// Thursday rotations — 3 upper-body weeks
+const THU_ROTATIONS = [
+    {
+        label: 'Week A — Chest & Back',
+        type: 'Upper Body Strength (YMCA)',
+        exercises: [
+            { id: 'wu_thu_a',   name: 'Warm-up — Row Machine or Bike', type: 'warmup',   target: '10 min' },
+            { id: 'chestprs_a', name: 'Chest Press (Machine or DB)',    type: 'strength', sets: 4, reps: '10' },
+            { id: 'cablerow_a', name: 'Seated Cable Row',               type: 'strength', sets: 4, reps: '10' },
+            { id: 'dbshldr_a',  name: 'Dumbbell Shoulder Press',        type: 'strength', sets: 3, reps: '12' },
+            { id: 'latpull_a',  name: 'Lat Pulldown',                   type: 'strength', sets: 3, reps: '12' },
+            { id: 'bicep_a',    name: 'Bicep Curl (DB)',                type: 'strength', sets: 3, reps: '12' },
+            { id: 'tricep_a',   name: 'Tricep Pushdown (Cable)',         type: 'strength', sets: 3, reps: '12' },
+        ]
+    },
+    {
+        label: 'Week B — Pull Focus',
+        type: 'Upper Body Strength (YMCA)',
+        exercises: [
+            { id: 'wu_thu_b',   name: 'Warm-up — Bike or Elliptical',  type: 'warmup',   target: '10 min' },
+            { id: 'incline_b',  name: 'Incline DB Press',               type: 'strength', sets: 4, reps: '10' },
+            { id: 'pullup_b',   name: 'Pull-ups or Assisted',           type: 'strength', sets: 4, reps: '6-8', noWeight: true },
+            { id: 'arnold_b',   name: 'Arnold Press',                    type: 'strength', sets: 3, reps: '10' },
+            { id: 'dbrow_b',    name: '1-Arm DB Row',                    type: 'strength', sets: 3, reps: '10 each' },
+            { id: 'hammer_b',   name: 'Hammer Curl',                     type: 'strength', sets: 3, reps: '12' },
+            { id: 'ohtri_b',    name: 'Overhead Tricep Extension',      type: 'strength', sets: 3, reps: '12' },
+        ]
+    },
+    {
+        label: 'Week C — Shoulders & Arms',
+        type: 'Upper Body Strength (YMCA)',
+        exercises: [
+            { id: 'wu_thu_c',   name: 'Warm-up — Row Machine',          type: 'warmup',   target: '10 min' },
+            { id: 'cablefly_c', name: 'Cable Chest Fly',                type: 'strength', sets: 3, reps: '15' },
+            { id: 'tbar_c',     name: 'T-Bar Row or Bent-Over Row',     type: 'strength', sets: 4, reps: '10' },
+            { id: 'lateral_c',  name: 'Lateral Raise (DB)',             type: 'strength', sets: 4, reps: '12-15' },
+            { id: 'facepull_c', name: 'Face Pull (Cable)',              type: 'strength', sets: 3, reps: '15', noWeight: true },
+            { id: 'preacher_c', name: 'Preacher Curl',                   type: 'strength', sets: 3, reps: '10' },
+            { id: 'dip_c',      name: 'Tricep Dips or Machine',         type: 'strength', sets: 3, reps: '10-12', noWeight: true },
+        ]
+    }
+];
+
+const MET = { strength: 5.0, core: 4.0, cardio: 7.0, class: 10.0, warmup: 5.0, stretch: 2.5, custom: 5.0, warmup: 4.5 };
+const MIN_PER_SET = { strength: 1.5, core: 1.0 };
 
 const BADGE = {
     strength: ['badge-strength', 'Strength'],
@@ -410,13 +627,31 @@ const BADGE = {
     cardio:   ['badge-cardio',   'Cardio'],
     class:    ['badge-class',    'Class'],
     stretch:  ['badge-stretch',  'Stretch'],
+    custom:   ['badge-custom',   'Added'],
 };
 
-// ── STATE ───────────────────────────────────────────────────
-let currentDate = new Date();
-let currentLog  = {};   // exerciseId → { sets:[{weight,reps,done}], notes, completed }
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function getWeekNumber(date) {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7);
+    const w1 = new Date(d.getFullYear(), 0, 4);
+    return 1 + Math.round(((d - w1) / 86400000 - 3 + (w1.getDay() + 6) % 7) / 7);
+}
 
-// ── STORAGE ─────────────────────────────────────────────────
+function getWorkout(date) {
+    const dow = date.getDay();
+    const rot = getWeekNumber(date) % 3;
+    if (dow === 2) return { name: 'Tuesday',  ...TUE_ROTATIONS[rot] };
+    if (dow === 4) return { name: 'Thursday', ...THU_ROTATIONS[rot] };
+    return BASE_WORKOUTS[dow];
+}
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let currentDate = new Date();
+let currentLog  = {};
+
+// ── STORAGE ───────────────────────────────────────────────────────────────────
 function dateKey(d) { return d.toISOString().split('T')[0]; }
 
 function loadLog(d) {
@@ -427,10 +662,11 @@ function loadLog(d) {
 }
 
 function saveLog(d, log) {
-    const workout = WORKOUTS[d.getDay()];
+    const workout = getWorkout(d);
     localStorage.setItem('wlog_' + dateKey(d), JSON.stringify({
         date: dateKey(d),
         workoutType: workout.type,
+        rotationLabel: workout.label || '',
         log
     }));
 }
@@ -444,7 +680,7 @@ function getAllLogs() {
     return logs.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// ── NAVIGATION ───────────────────────────────────────────────
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
 function showView(name) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -462,16 +698,17 @@ function changeDay(delta) {
     renderToday();
 }
 
-// ── RENDER TODAY ─────────────────────────────────────────────
+// ── RENDER TODAY ──────────────────────────────────────────────────────────────
 function renderToday() {
+    const workout = getWorkout(currentDate);
     const dow     = currentDate.getDay();
-    const workout = WORKOUTS[dow];
     const dateFmt = currentDate.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
 
-    document.getElementById('headerDate').textContent = dateFmt;
-    document.getElementById('headerType').textContent  = workout.type;
-    document.getElementById('navLabel').textContent    = workout.name;
-    document.getElementById('navDate').textContent     = currentDate.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+    document.getElementById('headerDate').textContent      = dateFmt;
+    document.getElementById('headerType').textContent      = workout.type;
+    document.getElementById('headerRotation').textContent  = workout.label || '';
+    document.getElementById('navLabel').textContent        = workout.name || ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dow];
+    document.getElementById('navDate').textContent         = currentDate.toLocaleDateString('en-US', { month:'short', day:'numeric' });
 
     const container = document.getElementById('todayContent');
 
@@ -485,15 +722,106 @@ function renderToday() {
         return;
     }
 
+    // Render preset exercises
     let html = workout.exercises.map(ex => renderCard(ex)).join('');
+
+    // Render custom exercises added this session
+    Object.keys(currentLog).forEach(key => {
+        if (key.startsWith('custom_') && currentLog[key].def) {
+            html += renderCard(currentLog[key].def);
+        }
+    });
+
+    html += `<button class="add-ex-btn" onclick="openAddModal()">+ Add Exercise</button>`;
     html += `<button class="save-btn" onclick="saveCurrentLog()">Save Workout ✓</button>`;
+    html += renderEffortSummary(workout.exercises);
     html += `<div style="height:16px"></div>`;
     container.innerHTML = html;
 }
 
+// ── EFFORT SUMMARY ────────────────────────────────────────────────────────────
+function calcEffort(exercises) {
+    let completedSets = 0, totalSets = 0, totalVolume = 0, metMins = 0;
+
+    const allExercises = [
+        ...exercises,
+        ...Object.keys(currentLog)
+            .filter(k => k.startsWith('custom_') && currentLog[k].def)
+            .map(k => currentLog[k].def)
+    ];
+
+    allExercises.forEach(ex => {
+        const log = currentLog[ex.id] || {};
+        const met = MET[ex.type] || 5.0;
+
+        if (ex.type === 'strength' || ex.type === 'core') {
+            totalSets += ex.sets || 0;
+            if (log.sets) {
+                log.sets.forEach(s => {
+                    if (!s) return;
+                    if (s.done) {
+                        completedSets++;
+                        const minsPerSet = MIN_PER_SET[ex.type] || 1.5;
+                        metMins += met * minsPerSet;
+                        if (s.weight && s.reps) {
+                            const repsNum = parseFloat(String(s.reps).split('-')[0]) || 0;
+                            totalVolume += parseFloat(s.weight) * repsNum;
+                        }
+                    }
+                });
+            }
+        } else if (log.completed) {
+            let mins = 45;
+            if (ex.target) {
+                const m = ex.target.match(/(\d+)/);
+                if (m) mins = parseInt(m[1]);
+            }
+            if (log.notes) {
+                const m = log.notes.match(/(\d+)\s*min/i);
+                if (m) mins = parseInt(m[1]);
+            }
+            metMins += met * mins;
+        }
+    });
+
+    // kcal = MET × weight_kg × time_h  →  metMins × weight_kg × 3.5 / 200
+    const kcal = Math.round(metMins * 80 * 3.5 / 200);
+
+    return { completedSets, totalSets, totalVolume: Math.round(totalVolume), metMins: Math.round(metMins), kcal };
+}
+
+function renderEffortSummary(exercises) {
+    const e = calcEffort(exercises);
+    if (e.completedSets === 0 && e.metMins === 0) return '';
+
+    const completionPct = e.totalSets > 0 ? Math.round(e.completedSets / e.totalSets * 100) : '—';
+
+    return `
+    <div class="effort-card" style="margin-top:14px;">
+        <div class="effort-title">🔥 Effort Summary</div>
+        <div class="effort-grid">
+            <div class="effort-stat">
+                <div class="effort-value">${e.completedSets}${e.totalSets ? '/' + e.totalSets : ''}</div>
+                <div class="effort-label">Sets Done</div>
+            </div>
+            <div class="effort-stat">
+                <div class="effort-value">${e.totalVolume > 0 ? e.totalVolume.toLocaleString() : '—'}</div>
+                <div class="effort-label">Volume (lbs)</div>
+            </div>
+        </div>
+        <div class="effort-score-big">
+            <div class="effort-score-num">${e.metMins}</div>
+            <div class="effort-score-label">MET-minutes</div>
+        </div>
+        ${e.kcal > 0 ? `<div class="effort-tip">~${e.kcal} kcal (est. 176 lb / 80 kg bodyweight)</div>` : ''}
+        <div class="effort-tip" style="margin-top:4px;">150 MET-min/week = minimum recommended activity</div>
+    </div>`;
+}
+
+// ── CARD RENDER ───────────────────────────────────────────────────────────────
 function renderCard(ex) {
     const log = currentLog[ex.id] || {};
-    const [badgeClass, badgeLabel] = BADGE[ex.type] || ['badge-strength',''];
+    const [badgeClass, badgeLabel] = BADGE[ex.type] || ['badge-custom', 'Added'];
 
     let targetText = '';
     if (ex.type === 'strength' || ex.type === 'core') targetText = `${ex.sets} sets × ${ex.reps}`;
@@ -563,14 +891,70 @@ function renderCard(ex) {
 }
 
 function toggleCard(exId) {
-    const body  = document.getElementById('body_' + exId);
-    const chev  = document.getElementById('chev_' + exId);
-    const open  = body.style.display !== 'none';
+    const body = document.getElementById('body_' + exId);
+    const chev = document.getElementById('chev_' + exId);
+    const open = body.style.display !== 'none';
     body.style.display = open ? 'none' : 'block';
     chev.classList.toggle('open', !open);
 }
 
-// ── LOGGING ──────────────────────────────────────────────────
+// ── ADD EXERCISE MODAL ────────────────────────────────────────────────────────
+function openAddModal() {
+    document.getElementById('addName').value    = '';
+    document.getElementById('addSets').value    = '3';
+    document.getElementById('addReps').value    = '';
+    document.getElementById('addType').value    = 'strength';
+    document.getElementById('addNoWeight').checked = false;
+    onTypeChange();
+    document.getElementById('addModal').classList.add('open');
+    setTimeout(() => document.getElementById('addName').focus(), 300);
+}
+
+function closeModal(e) {
+    if (e.target === document.getElementById('addModal')) {
+        document.getElementById('addModal').classList.remove('open');
+    }
+}
+
+function onTypeChange() {
+    const type = document.getElementById('addType').value;
+    const row  = document.getElementById('setsRepsRow');
+    const noWt = document.getElementById('noWeightRow');
+    const isStrength = type === 'strength' || type === 'core';
+    row.classList.toggle('visible', isStrength);
+    noWt.style.display = isStrength ? 'block' : 'none';
+}
+
+function submitAddExercise() {
+    const name    = document.getElementById('addName').value.trim();
+    const type    = document.getElementById('addType').value;
+    const sets    = parseInt(document.getElementById('addSets').value) || 3;
+    const reps    = document.getElementById('addReps').value.trim() || '10';
+    const noWeight = document.getElementById('addNoWeight').checked;
+
+    if (!name) { document.getElementById('addName').focus(); return; }
+
+    const id = 'custom_' + Date.now();
+    const def = { id, name, type, sets, reps, noWeight };
+    const isStrength = type === 'strength' || type === 'core';
+
+    if (isStrength) {
+        currentLog[id] = { def, sets: [] };
+    } else {
+        currentLog[id] = { def, completed: false, notes: '' };
+    }
+
+    document.getElementById('addModal').classList.remove('open');
+    renderToday();
+    showToast(`${name} added!`);
+    // Scroll to new card after render
+    setTimeout(() => {
+        const el = document.getElementById('body_' + id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+}
+
+// ── LOGGING ───────────────────────────────────────────────────────────────────
 function ensureSet(exId, i) {
     if (!currentLog[exId])         currentLog[exId]         = { sets: [] };
     if (!currentLog[exId].sets)    currentLog[exId].sets     = [];
@@ -593,6 +977,10 @@ function toggleSet(exId, i) {
     const el = document.getElementById(`chk_${exId}_${i}`);
     el.classList.toggle('done', done);
     el.textContent = done ? '✓' : '';
+    // Refresh effort summary live
+    const workout = getWorkout(currentDate);
+    const effortEl = document.querySelector('.effort-card');
+    if (effortEl) effortEl.outerHTML = renderEffortSummary(workout.exercises);
 }
 
 function toggleComplete(exId) {
@@ -602,6 +990,10 @@ function toggleComplete(exId) {
     const btn = document.getElementById(`cbtn_${exId}`);
     btn.classList.toggle('done', done);
     btn.textContent = done ? '✓ Completed' : 'Mark Complete';
+    // Refresh effort summary live
+    const workout = getWorkout(currentDate);
+    const effortEl = document.querySelector('.effort-card');
+    if (effortEl) effortEl.outerHTML = renderEffortSummary(workout.exercises);
 }
 
 function updateSimple(exId) {
@@ -612,10 +1004,10 @@ function updateSimple(exId) {
 
 function saveCurrentLog() {
     saveLog(currentDate, currentLog);
-    showToast('Workout saved!');
+    showToast('Workout saved! 💪');
 }
 
-// ── HISTORY ──────────────────────────────────────────────────
+// ── HISTORY ───────────────────────────────────────────────────────────────────
 function renderHistory() {
     const logs = getAllLogs();
     const el   = document.getElementById('historyContent');
@@ -625,40 +1017,61 @@ function renderHistory() {
         return;
     }
 
-    // Build lookup: exerciseId → exercise name
+    // Build exercise name lookup from all rotations
     const exLookup = {};
-    Object.values(WORKOUTS).forEach(w => w.exercises.forEach(e => { exLookup[e.id] = e.name; }));
+    Object.values(BASE_WORKOUTS).forEach(w => w.exercises.forEach(e => { exLookup[e.id] = e.name; }));
+    [...TUE_ROTATIONS, ...THU_ROTATIONS].forEach(rot => rot.exercises.forEach(e => { exLookup[e.id] = e.name; }));
 
     let html = '';
     logs.forEach(entry => {
         if (!entry || !entry.date) return;
-        const d = new Date(entry.date + 'T12:00:00');
+        const d    = new Date(entry.date + 'T12:00:00');
         const dStr = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
-        const log = entry.log || {};
+        const log  = entry.log || {};
 
         let exHtml = '';
+        let histMetMins = 0, histVolume = 0, histSets = 0;
+
         Object.keys(log).forEach(exId => {
             const exLog  = log[exId];
-            const exName = exLookup[exId] || exId;
+            const exName = exLookup[exId] || (exLog.def && exLog.def.name) || exId;
+            const exType = (exLog.def && exLog.def.type) || 'strength';
+
             if (exLog.sets && exLog.sets.length) {
                 const logged = exLog.sets.filter(s => s && (s.weight || s.reps));
                 if (!logged.length) return;
-                const doneSets  = exLog.sets.filter(s => s && s.done).length;
+                const doneSets = exLog.sets.filter(s => s && s.done).length;
+                histSets += doneSets;
+                doneSets && (histMetMins += doneSets * (MET[exType] || 5) * (MIN_PER_SET[exType] || 1.5));
+                exLog.sets.forEach(s => {
+                    if (s && s.weight && s.reps) {
+                        const r = parseFloat(String(s.reps).split('-')[0]) || 0;
+                        histVolume += parseFloat(s.weight) * r;
+                    }
+                });
                 const setDetail = exLog.sets
                     .filter(s => s && (s.weight || s.reps))
                     .map((s, i) => `Set ${i+1}: ${s.weight ? s.weight + 'lbs' : '—'} × ${s.reps || '?'}`)
-                    .join(' &nbsp;·&nbsp; ');
-                exHtml += `<div class="history-ex"><strong>${exName}</strong> (${doneSets}/${exLog.sets.length} sets done)<br>${setDetail}</div>`;
+                    .join(' · ');
+                exHtml += `<div class="history-ex"><strong>${exName}</strong> (${doneSets}/${exLog.sets.length} sets)<br>${setDetail}</div>`;
             } else if (exLog.completed || exLog.notes) {
+                let mins = 45;
+                if (exLog.notes) { const m = exLog.notes.match(/(\d+)\s*min/i); if (m) mins = parseInt(m[1]); }
+                histMetMins += (MET[exType] || 10) * mins;
                 exHtml += `<div class="history-ex"><strong>${exName}</strong> — ✓ Completed${exLog.notes ? ': ' + exLog.notes : ''}</div>`;
             }
         });
+
+        const effortStr = histMetMins > 0
+            ? `🔥 ${Math.round(histMetMins)} MET-min · ~${Math.round(histMetMins * 80 * 3.5 / 200)} kcal`
+            : '';
 
         if (exHtml) {
             html += `
             <div class="history-card">
                 <div class="history-date">${dStr}</div>
-                <div class="history-type">${entry.workoutType || ''}</div>
+                <div class="history-type">${entry.workoutType || ''}${entry.rotationLabel ? ' — ' + entry.rotationLabel : ''}</div>
+                ${effortStr ? `<div class="history-effort">${effortStr}</div>` : ''}
                 <div class="history-section">${exHtml}</div>
             </div>`;
         }
@@ -667,19 +1080,28 @@ function renderHistory() {
     el.innerHTML = html || `<div class="empty-state">Log some exercises to see history here.</div>`;
 }
 
-// ── PLAN ─────────────────────────────────────────────────────
+// ── PLAN ──────────────────────────────────────────────────────────────────────
 function renderPlan() {
-    const el = document.getElementById('planContent');
-    const order = [1, 2, 3, 4, 5, 6, 0];
-    let html = '';
+    const el  = document.getElementById('planContent');
+    const rot = getWeekNumber(new Date()) % 3;
+    const labels = ['A', 'B', 'C'];
+    const order  = [1, 2, 3, 4, 5, 6, 0];
+    let html = `<div class="section-label" style="margin-top:0;">This week: Rotation ${labels[rot]}</div>`;
+
     order.forEach(dow => {
-        const w = WORKOUTS[dow];
+        let w;
+        if (dow === 2)      w = { name: 'Tuesday',  ...TUE_ROTATIONS[rot] };
+        else if (dow === 4) w = { name: 'Thursday', ...THU_ROTATIONS[rot] };
+        else                w = BASE_WORKOUTS[dow];
+
         html += `
         <div class="plan-day">
             <div class="plan-day-header">
                 <span class="plan-day-name">${w.name}</span>
                 <span class="plan-day-type">${w.type}</span>
+                ${w.label ? `<span class="plan-rotation">${w.label}</span>` : ''}
             </div>`;
+
         if (dow === 0) {
             html += `<div class="plan-ex-row">Rest &amp; Recovery</div>`;
         } else {
@@ -696,15 +1118,15 @@ function renderPlan() {
     el.innerHTML = html;
 }
 
-// ── TOAST ────────────────────────────────────────────────────
+// ── TOAST ─────────────────────────────────────────────────────────────────────
 function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2000);
+    setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-// ── INIT ─────────────────────────────────────────────────────
+// ── INIT ──────────────────────────────────────────────────────────────────────
 currentLog = loadLog(currentDate);
 renderToday();
 </script>
