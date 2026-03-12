@@ -448,7 +448,13 @@
 
 <!-- HISTORY VIEW -->
 <div class="view" id="view-history">
-    <div class="section-label">Workout History</div>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+        <div class="section-label" style="margin:0;">Workout History</div>
+        <button onclick="exportHistory()" style="padding:7px 14px; background:#1a1a2e; color:white;
+            border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">
+            ⬇ Export JSON
+        </button>
+    </div>
     <div id="historyContent"></div>
 </div>
 
@@ -1124,6 +1130,24 @@ function showToast(msg) {
     t.textContent = msg;
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── EXPORT ───────────────────────────────────────────────────────────────────
+function exportHistory() {
+    const logs = getAllLogs();
+    if (!logs.length) { showToast('No history to export yet.'); return; }
+
+    const json = JSON.stringify(logs, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url  = URL.createObjectURL(blob);
+
+    const today = new Date().toISOString().split('T')[0];
+    const a = document.createElement('a');
+    a.href     = url;
+    a.download = `workout-history-${today}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('History exported!');
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
